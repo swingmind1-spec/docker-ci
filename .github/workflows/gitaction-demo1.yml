@@ -1,18 +1,16 @@
-name: GitActions-Demo2
-
-on: [push]
-
+name: GitActions Demo1
+on: push
 jobs:
   GitActions-demo-job:
+    name: Demo Job
     runs-on: ubuntu-latest
     steps:
-      - run: echo "job.triggered.event is ${{ github.event_name }}"
-      - run: echo "job.running.os is ${{ runner.os }}"
-      - run: echo "job.branch is ${{ github.ref }}"
-      - run: echo "job.repository is ${{ github.repository }}"
-      - run: echo "job.status is ${{ job.status }}."
-      - run: echo "The workflow is code test on the runner."
-      - name: Check out repository code
-       uses: actions/checkout@v2- name: List files on repository
+    - name: Print a environment
+      env:
+        MY_VAR: Hi there! My name is
+        FIRST_NAME: hyunyong
+        LAST_NAME: lee
+        AWS_JOB_NAME: kevin.lee
       run: |
-        ls ${{ github.workspace }}
+        echo $MY_VAR $FIRST_NAME $LAST_NAME.
+        echo $MY_VAR $AWS_JOB_NAME.
